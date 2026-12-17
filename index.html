@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Soal Matematika</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <body>
+  <!-- Dekorasi Simbol Matematika Melayang di Latar Belakang -->
+  <div class="floating-symbols" aria-hidden="true">
+    <span>+</span>
+    <span>−</span>
+    <span>×</span>
+    <span>÷</span>
+    <span>π</span>
+    <span>∑</span>
+    <span>%</span>
+    <span>√</span>
+  </div>
+
+  <main class="card" id="main-card">
+
+  <main class="card" id="main-card">
+    <div id="start-screen">
+      <div class="top-bar">
+        <h1>🧮 Latihan Math</h1>
+        <button id="muteBtn" class="icon-btn" title="Aktifkan/Matikan Suara">🔊</button>
+      </div>
+      <p class="subtitle">Pilih tingkat kesulitan soal:</p>
+          <div id="start-screen">
+      <div class="top-bar">
+
+      <div class="level-buttons">
+        <button class="lvl-btn easy" data-level="easy">
+          🌱 Mudah (20d) • Rekor: <span id="hs-easy">0</span>
+        </button>
+        <button class="lvl-btn medium" data-level="medium">
+          ⚡ Sedang (15d) • Rekor: <span id="hs-medium">0</span>
+        </button>
+        <button class="lvl-btn hard" data-level="hard">
+          🔥 Sulit (12d) • Rekor: <span id="hs-hard">0</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="game-screen" class="hidden">
+      <div class="stats">
+        <span class="stat-pill" id="lives">❤️❤️❤️</span>
+        <span class="stat-pill">⏱️ <span id="timer">15</span>d</span>
+        <span class="stat-pill">⭐ <span id="score">0</span></span>
+      </div>
+
+      <div class="timer-track">
+        <div id="timer-bar" class="timer-fill"></div>
+      </div>
+
+      <div id="quiz-area">
+        <span id="category-badge" class="badge">Belanja</span>
+        <p id="question" class="story-text">Memuat soal...</p>
+        <div id="options" class="options-grid"></div>
+        
+        <div id="feedback-box" class="hidden">
+          <p id="feedback"></p>
+          <p id="explanation" class="explanation-text"></p>
+          <button id="nextBtn" class="hidden">Soal Berikutnya ➔</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="game-over" class="hidden">
+      <div class="trophy-icon">🏆</div>
+      <h2>Permainan Selesai!</h2>
+      <p>Skor Akhir Kamu: <strong id="final-score">0</strong></p>
+      <p id="new-record-badge" class="record-badge hidden">🎉 Rekor Baru!</p>
+      <p>Rekor Tertinggi Level Ini: <strong id="level-high-score">0</strong></p>
+      <button id="restartBtn">Pilih Level Lain</button>
+    </div>
+     <!-- CONTOH TEKS FOOTER DI SINI -->
+    <footer class="footer-text">v1.0 • Belajar Matematika 2026</footer>
+  </main>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

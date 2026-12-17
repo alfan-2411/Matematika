@@ -1,0 +1,377 @@
+@import url('https://googleapis.com');
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+}
+
+body {
+  font-family: 'Nunito', system-ui, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #4f46e5;
+  background-image: 
+    radial-gradient(rgba(255, 255, 255, 0.16) 1.5px, transparent 1.5px),
+    linear-gradient(135deg, #3b82f6 0%, #6366f1 50%, #8b5cf6 100%);
+  background-size: 24px 24px, 100% 100%;
+  padding: 1rem;
+  overflow-x: hidden;
+}
+
+/* Dekorasi Simbol Matematika Melayang */
+.floating-symbols {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.floating-symbols span {
+  position: absolute;
+  bottom: -60px;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.14);
+  animation: floatUp 12s linear infinite;
+}
+
+.floating-symbols span:nth-child(1) { left: 10%; animation-duration: 11s; animation-delay: 0s; }
+.floating-symbols span:nth-child(2) { left: 22%; animation-duration: 14s; animation-delay: 2s; font-size: 2.8rem; }
+.floating-symbols span:nth-child(3) { left: 36%; animation-duration: 10s; animation-delay: 4s; }
+.floating-symbols span:nth-child(4) { left: 50%; animation-duration: 15s; animation-delay: 1s; font-size: 2.6rem; }
+.floating-symbols span:nth-child(5) { left: 64%; animation-duration: 12s; animation-delay: 3s; }
+.floating-symbols span:nth-child(6) { left: 76%; animation-duration: 13s; animation-delay: 5s; font-size: 2.5rem; }
+.floating-symbols span:nth-child(7) { left: 88%; animation-duration: 11s; animation-delay: 1.5s; }
+.floating-symbols span:nth-child(8) { left: 94%; animation-duration: 16s; animation-delay: 3.5s; }
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+/* Kartu Utama: Terkunci Rata Tengah */
+.card {
+  position: relative;
+  z-index: 1;
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 24px;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25), 0 0 0 6px rgba(255, 255, 255, 0.2);
+  text-align: center;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #22c55e, #3b82f6, #eab308, #ef4444);
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.4rem;
+}
+
+.top-bar h1 {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #1e293b;
+}
+
+.subtitle {
+  color: #64748b;
+  margin-top: 0.2rem;
+  font-size: 0.98rem;
+}
+
+.info-text {
+  font-size: 0.88rem;
+  color: #475569;
+  background: #f1f5f9;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  margin-top: 0.5rem;
+}
+
+.icon-btn {
+  padding: 0.45rem 0.7rem;
+  font-size: 1.2rem;
+  border-radius: 12px;
+  background: #f1f5f9;
+  border: 2px solid #e2e8f0;
+  box-shadow: 0 3px 0 #cbd5e1;
+}
+
+/* Tombol Level: Simetris di Tengah */
+.level-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 1.4rem;
+  width: 100%;
+}
+
+.lvl-btn {
+  width: 100%;
+  text-align: center;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+
+.stat-pill {
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  padding: 0.4rem 0.75rem;
+  border-radius: 99px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.timer-track {
+  width: 100%;
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 1.3rem;
+}
+
+.timer-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #22c55e, #4ade80);
+  border-radius: 99px;
+  transition: width 1s linear, background-color 0.3s;
+}
+
+.timer-fill.warning { background: #eab308; }
+.timer-fill.danger { background: #ef4444; }
+
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  background: #e0e7ff;
+  color: #4338ca;
+  padding: 0.3rem 0.85rem;
+  border-radius: 99px;
+  margin-bottom: 0.75rem;
+}
+
+.story-text {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.55;
+  text-align: left;
+  color: #1e293b;
+  background: #f8fafc;
+  padding: 1.15rem;
+  border-radius: 16px;
+  border: 2px solid #e2e8f0;
+  border-left: 6px solid #4f46e5;
+  margin-top: 0;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+  margin-top: 1.2rem;
+  width: 100%;
+}
+
+button {
+  padding: 0.9rem 1rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  border: 2px solid #cbd5e1;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #1e293b;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #cbd5e1;
+  transition: transform 0.1s, box-shadow 0.1s, background-color 0.2s;
+}
+
+button:hover:not(:disabled) {
+  background: #f8fafc;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #cbd5e1;
+}
+
+button:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #cbd5e1;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+.lvl-btn.easy {
+  background: #f0fdf4;
+  border-color: #22c55e;
+  color: #15803d;
+  box-shadow: 0 4px 0 #22c55e;
+}
+.lvl-btn.medium {
+  background: #fefce8;
+  border-color: #eab308;
+  color: #a16207;
+  box-shadow: 0 4px 0 #eab308;
+}
+.lvl-btn.hard {
+  background: #fef2f2;
+  border-color: #ef4444;
+  color: #b91c1c;
+  box-shadow: 0 4px 0 #ef4444;
+}
+
+button.opt-correct {
+  background: #22c55e !important;
+  color: #ffffff !important;
+  border-color: #16a34a !important;
+  box-shadow: 0 4px 0 #15803d !important;
+}
+
+button.opt-wrong {
+  background: #ef4444 !important;
+  color: #ffffff !important;
+  border-color: #dc2626 !important;
+  box-shadow: 0 4px 0 #b91c1c !important;
+}
+
+#feedback-box {
+  margin-top: 1.1rem;
+  padding: 1rem;
+  border-radius: 14px;
+  background: #f1f5f9;
+  border: 2px solid #e2e8f0;
+}
+
+#feedback {
+  margin: 0 0 0.5rem 0;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.explanation-text {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #334155;
+  background: #ffffff;
+  padding: 0.75rem;
+  border-radius: 10px;
+  border: 2px dashed #94a3b8;
+  text-align: left;
+  margin: 0;
+}
+
+#nextBtn, #restartBtn {
+  width: 100%;
+  background: #4f46e5;
+  color: #ffffff;
+  border: 2px solid #4338ca;
+  box-shadow: 0 4px 0 #3730a3;
+  margin-top: 0.85rem;
+  position: relative;
+  overflow: hidden;
+}
+
+#nextBtn:hover, #restartBtn:hover {
+  background: #4338ca;
+}
+
+#nextBtn::after, #restartBtn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  animation: shimmer 2.5s infinite;
+}
+
+@keyframes shimmer {
+  100% { left: 200%; }
+}
+
+.trophy-icon {
+  font-size: 3.5rem;
+  margin-bottom: 0.3rem;
+  display: inline-block;
+  animation: bounceTrophy 1.5s ease-in-out infinite;
+}
+
+@keyframes bounceTrophy {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.12) rotate(6deg); }
+}
+
+.record-badge {
+  color: #15803d;
+  font-weight: 800;
+  background: #dcfce7;
+  border: 2px solid #86efac;
+  padding: 0.45rem 1rem;
+  border-radius: 99px;
+  display: inline-block;
+  margin: 0.4rem 0;
+}
+
+.footer-text {
+  margin-top: 1.5rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+.shake {
+  animation: shake 0.35s ease-in-out;
+}
